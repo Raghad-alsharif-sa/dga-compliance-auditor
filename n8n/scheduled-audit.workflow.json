@@ -1,0 +1,76 @@
+{
+  "name": "DGA Scheduled Audit",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 0"
+            }
+          ]
+        }
+      },
+      "id": "weekly-trigger",
+      "name": "Weekly Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DGA_BACKEND_URL + '/scan' }}",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $env.DGA_SCHEDULED_URL }}"
+            }
+          ]
+        }
+      },
+      "id": "run-scan",
+      "name": "Run Backend Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DGA_BACKEND_URL + '/n8n/webhook' }}",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "scan_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "event",
+              "value": "scheduled.scan.completed"
+            }
+          ]
+        }
+      },
+      "id": "notify-backend",
+      "name": "Trigger n8n Payload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Weekly Trigger": {
+      "main": [[{ "node": "Run Backend Scan", "type": "main", "index": 0 }]]
+    },
+    "Run Backend Scan": {
+      "main": [[{ "node": "Trigger n8n Payload", "type": "main", "index": 0 }]]
+    }
+  }
+}

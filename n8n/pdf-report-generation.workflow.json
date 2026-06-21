@@ -1,0 +1,51 @@
+{
+  "name": "DGA PDF Report Generation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dga-generate-report-pdf",
+        "responseMode": "responseNode"
+      },
+      "id": "webhook-pdf",
+      "name": "Receive Report Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DGA_BACKEND_URL + '/reports/' + $json.reportId + '/pdf' }}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        }
+      },
+      "id": "call-backend-pdf",
+      "name": "Generate Backend PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Receive Report Request": {
+      "main": [[{ "node": "Generate Backend PDF", "type": "main", "index": 0 }]]
+    },
+    "Generate Backend PDF": {
+      "main": [[{ "node": "Respond", "type": "main", "index": 0 }]]
+    }
+  }
+}

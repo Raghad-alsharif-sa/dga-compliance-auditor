@@ -1,0 +1,46 @@
+{
+  "name": "DGA Scan Results Recommendations",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dga-scan-results",
+        "responseMode": "responseNode"
+      },
+      "id": "webhook-scan-results",
+      "name": "Receive Scan Results",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json;\nreturn [{ json: {\n  event: payload.event,\n  scanId: payload.scan?.id,\n  url: payload.scan?.url,\n  score: payload.score,\n  violations: payload.violations || [],\n  recommendations: payload.recommendations || [],\n  generatedAt: new Date().toISOString()\n}}];"
+      },
+      "id": "normalize-payload",
+      "name": "Normalize Actual Scan Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { received: true, scanId: $json.scanId, recommendations: $json.recommendations.length } }}"
+      },
+      "id": "respond",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Receive Scan Results": {
+      "main": [[{ "node": "Normalize Actual Scan Payload", "type": "main", "index": 0 }]]
+    },
+    "Normalize Actual Scan Payload": {
+      "main": [[{ "node": "Respond", "type": "main", "index": 0 }]]
+    }
+  }
+}

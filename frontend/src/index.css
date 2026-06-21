@@ -1,0 +1,106 @@
+/* IBM Plex Sans Arabic — DGA approved typeface (must be first rule per CSS spec) */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+/* DGA Platforms Code — Official Color System */
+:root {
+  /* Primary Colors (DGA Brand) */
+  --dga-primary-700: #4A1D96;
+  --dga-primary-600: #6D28D9;
+  --dga-primary-500: #7C3AED;
+  --dga-primary-400: #8B5CF6;
+  --dga-primary-100: #EDE9FE;
+  --dga-primary-50:  #F5F3FF;
+
+  /* Neutral Colors */
+  --dga-neutral-900: #111827;
+  --dga-neutral-800: #1F2937;
+  --dga-neutral-700: #374151;
+  --dga-neutral-600: #4B5563;
+  --dga-neutral-500: #6B7280;
+  --dga-neutral-400: #9CA3AF;
+  --dga-neutral-300: #D1D5DB;
+  --dga-neutral-200: #E5E7EB;
+  --dga-neutral-100: #F3F4F6;
+  --dga-neutral-50:  #F9FAFB;
+
+  /* Semantic Colors */
+  --dga-success-700: #065F46;
+  --dga-success-600: #059669;
+  --dga-success-500: #10B981;
+  --dga-success-100: #D1FAE5;
+  --dga-success-50:  #ECFDF5;
+
+  --dga-warning-700: #92400E;
+  --dga-warning-600: #D97706;
+  --dga-warning-500: #F59E0B;
+  --dga-warning-100: #FEF3C7;
+  --dga-warning-50:  #FFFBEB;
+
+  --dga-error-700: #991B1B;
+  --dga-error-600: #DC2626;
+  --dga-error-500: #EF4444;
+  --dga-error-100: #FEE2E2;
+  --dga-error-50:  #FEF2F2;
+
+  --dga-info-600: #2563EB;
+  --dga-info-500: #3B82F6;
+  --dga-info-100: #DBEAFE;
+  --dga-info-50:  #EFF6FF;
+
+  /* Surface & Background */
+  --dga-bg:          #F8F7FC;
+  --dga-surface:     #FFFFFF;
+  --dga-border:      #E5E7EB;
+  --dga-border-light:#F3F4F6;
+
+  /* Typography — IBM Plex Sans Arabic */
+  --dga-font: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+
+  /* Spacing Scale (DGA) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+}
+
+/* Reset & Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--dga-font);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dga-neutral-700);
+  background: var(--dga-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  direction: rtl;
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+/* IBM Plex Sans Arabic font is imported at the top of this file */
