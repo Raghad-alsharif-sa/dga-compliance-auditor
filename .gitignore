@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Database
+backend/database.db
+
+# Generated reports
+backend/reports/*.pdf
+
+# Dependencies
+backend/node_modules/
+frontend/node_modules/
+
+# Build files
+frontend/dist/
