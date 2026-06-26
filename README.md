@@ -1,73 +1,32 @@
-# React + TypeScript + Vite
+مدقق الامتثال الرقمي
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+منصة ويب لتحليل التزام المواقع الحكومية بمعايير هيئة الحكومة الرقمية (DGA)، من خلال فحص الصفحات والعناصر القابلة للتحقق آليًا، وربط نتائج عدم المطابقة بالمعايير الرسمية مع توفير أدلة فنية وتوصيات تساعد على المراجعة والتحسين.
 
-Currently, two official plugins are available:
+فكرة المشروع
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+يساعد المشروع فرق الجودة والامتثال على مراجعة المواقع الحكومية بطريقة منظمة وفعالة بدل الاعتماد الكامل على الفحص اليدوي. يقوم النظام بتحليل الموقع الإلكتروني، وفحص عناصر الصفحات، وقياس مستوى الامتثال للمعايير الرقمية، ثم عرض النتائج في لوحة معلومات وتقارير توضح حالة المعايير والمخالفات المكتشفة والملاحظات التي تتطلب مراجعة إضافية.
 
-## React Compiler
+المميزات
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- تحليل صفحات المواقع الحكومية آليًا.
+- الاستفادة من قاعدة معرفة تضم 56 معيارًا من معايير DGA.
+- قياس مستوى الامتثال وإصدار درجة تقييم للموقع.
+- ربط المخالفات المكتشفة بالمعايير ذات العلاقة.
+- فحص عناصر الوصول الرقمي باستخدام axe-core و Playwright.
+- توثيق الأدلة الفنية للمخالفات المكتشفة.
+- مقارنة النتائج مع مواقع مرجعية (Benchmarking).
+- حفظ نتائج الفحص وسجل العمليات باستخدام SQLite.
+- دعم التكامل مع n8n لأتمتة التنبيهات وسير العمل.
+- لوحة معلومات تفاعلية لعرض النتائج والإحصائيات.
 
-## Expanding the ESLint configuration
+التقنيات المستخدمة
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- React
+- TypeScript
+- Node.js
+- Express
+- Playwright
+- axe-core
+- SQLite
+- Vite
+- n8n
